@@ -65,3 +65,9 @@ De acordo com a política do desafio, a IA pode ser utilizada para esclarecer co
 ## 6. Decisões minhas
 
 24. Stack escolhida: Python com FastAPI e banco de dados SQLite. (Confirmar antes de entregar.)
+## 7. Primeiros códigos (19/12/2026 e 20/12/2026)
+
+25. Pedi à IA que explicasse o que é um Enum e como funciona uma classe em Python. Ela explicou com exemplos de outros assuntos (semáforo e empréstimo de livro).
+26. Para o Enum de status, a IA me passou o código pronto. Para o Enum de tipo, ela me deu um molde com lacunas, e eu escrevi e corrigi sozinho. Testei os dois no terminal e fiz o commit.
+27. Pedi à IA que explicasse o que é um commit e para que serve cada comando (add, commit, push).
+28. Executei um teste comparando 0.1 + 0.2 com float e com Decimal. A IA explicou por que o float tem erro de precisão e por que o projeto usará Decimal para valores monetários.
