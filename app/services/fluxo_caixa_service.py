@@ -36,3 +36,16 @@ def fluxo_de_caixa(inicio, fim):
         "despesas_pendentes": despesas_pendentes,
         "saldo_projetado": saldo_projetado,
     }
+
+
+def totais_por_categoria(inicio, fim):
+    totais = {}
+
+    for t in listar_transacoes_por_status(StatusTransacao.LIQUIDADO):
+        if not inicio <= t.data_liquidacao <= fim:
+            continue
+
+        valor = t.valor if t.tipo == TipoTransacao.RECEITA else -t.valor
+        totais[t.categoria] = totais.get(t.categoria, Decimal("0")) + valor
+
+    return totais
