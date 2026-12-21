@@ -38,3 +38,10 @@ def remover_transacao(id_transacao):
         sessao.delete(transacao)
         sessao.commit()
         return True
+
+
+def listar_transacoes_por_status(status):
+    with SessionLocal() as sessao:
+        consulta = select(Transacao).where(Transacao.status == status)
+        return sessao.scalars(consulta).all()
+    
