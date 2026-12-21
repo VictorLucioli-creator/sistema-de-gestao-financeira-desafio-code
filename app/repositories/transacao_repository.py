@@ -20,5 +20,21 @@ def buscar_transacao_por_id(id_transacao):
 def listar_transacoes():
     with SessionLocal() as sessao:
         return sessao.scalars(select(Transacao)).all()
-    
-    
+
+
+def atualizar_transacao(transacao):
+    with SessionLocal() as sessao:
+        transacao_atualizada = sessao.merge(transacao)
+        sessao.commit()
+        sessao.refresh(transacao_atualizada)
+        return transacao_atualizada
+
+
+def remover_transacao(id_transacao):
+    with SessionLocal() as sessao:
+        transacao = sessao.get(Transacao, id_transacao)
+        if transacao is None:
+            return False
+        sessao.delete(transacao)
+        sessao.commit()
+        return True
