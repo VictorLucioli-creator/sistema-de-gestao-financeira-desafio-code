@@ -20,8 +20,7 @@ class Transacao(Base):
     status: Mapped[StatusTransacao] = mapped_column(Enum(StatusTransacao))
     data_liquidacao: Mapped[date | None] = mapped_column(Date)
 
-    def __init__(self, id, descricao, categoria, tipo, valor, data_vencimento):
-        self.id = id
+    def __init__(self, descricao, categoria, tipo, valor, data_vencimento):
         self.descricao = descricao
         self.categoria = categoria
         self.tipo = tipo
