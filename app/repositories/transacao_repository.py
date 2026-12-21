@@ -44,4 +44,16 @@ def listar_transacoes_por_status(status):
     with SessionLocal() as sessao:
         consulta = select(Transacao).where(Transacao.status == status)
         return sessao.scalars(consulta).all()
+
+def existe_transacao(descricao, categoria, tipo, data_vencimento):
+         
+         
+    with SessionLocal() as sessao:
+        consulta = select(Transacao).where(
+            Transacao.descricao == descricao,
+            Transacao.categoria == categoria,
+            Transacao.tipo == tipo,
+            Transacao.data_vencimento == data_vencimento,
+        )
+        return sessao.scalars(consulta).first() is not None
     

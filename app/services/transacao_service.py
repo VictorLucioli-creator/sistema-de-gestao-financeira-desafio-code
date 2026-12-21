@@ -1,3 +1,4 @@
+import calendar
 from datetime import date
 
 from app.models.transacao_enums import StatusTransacao
@@ -35,3 +36,7 @@ def listar_vencidas(data_referencia=None):
     pendentes = listar_transacoes_por_status(StatusTransacao.PENDENTE)
     return [t for t in pendentes if t.data_vencimento < data_referencia]
 
+
+def data_no_mes(ano, mes, dia):
+    ultimo_dia = calendar.monthrange(ano, mes)[1]
+    return date(ano, mes, min(dia, ultimo_dia))
