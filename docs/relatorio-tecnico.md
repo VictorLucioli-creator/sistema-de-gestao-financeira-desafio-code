@@ -112,7 +112,7 @@ Com mais tempo, eu faria estas melhorias:
 
 ## 7. Conclusão
 
-O FinCore foi concluído com as quatro funcionalidades pedidas no desafio: cadastro de transações, controle de contas a pagar e a receber, geração de transações recorrentes e fluxo de caixa por período e por categoria. O sistema foi organizado em camadas, usa `Decimal` para os valores em dinheiro, confere os dados de entrada e responde aos erros com mensagens claras. Os testes automatizados e a documentação interativa (Swagger) mostram que as regras funcionam como esperado.
+O sistema foi concluído com as quatro funcionalidades pedidas no desafio: cadastro de transações, controle de contas a pagar e a receber, geração de transações recorrentes e fluxo de caixa por período e por categoria. O sistema foi organizado em camadas, usa `Decimal` para os valores em dinheiro, confere os dados de entrada e responde aos erros com mensagens claras. Os testes automatizados e a documentação interativa (Swagger) mostram que as regras funcionam como esperado.
 
 Como estou no primeiro período, este projeto me fez aprender na prática Python, banco de dados, criação de API, testes e Git. Aprendi que organizar o código em camadas facilita encontrar e corrigir erros, e que escrever testes dá mais segurança para mudar o código.
 
