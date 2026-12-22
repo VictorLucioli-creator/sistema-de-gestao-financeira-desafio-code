@@ -71,3 +71,16 @@ De acordo com a política do desafio, a IA pode ser utilizada para esclarecer co
 26. Para o Enum de status, a IA me passou o código pronto. Para o Enum de tipo, ela me deu um molde com lacunas, e eu escrevi e corrigi sozinho. Testei os dois no terminal e fiz o commit.
 27. Pedi à IA que explicasse o que é um commit e para que serve cada comando (add, commit, push).
 28. Executei um teste comparando 0.1 + 0.2 com float e com Decimal. A IA explicou por que o float tem erro de precisão e por que o projeto usará Decimal para valores monetários.
+29. Banco de dados: a IA explicou o que é um ORM (SQLAlchemy) e escreveu o `database.py` e as colunas do modelo `Transacao`. Eu criei os arquivos, executei e corrigi erros de colagem (arquivo de enums sobrescrito e indentação), usando `git restore`.
+30. Camada de persistência: a IA explicou o padrão repository e escreveu as funções de acesso ao banco (adicionar, buscar, listar, atualizar, remover e filtrar por status). Eu colei, testei no terminal e commitei.
+31. Liquidação: a IA explicou o conceito de idempotência (não liquidar duas vezes) e montou a estrutura da função. Eu escolhi os valores da regra (status PENDENTE para LIQUIDADO e a mensagem de erro), e a IA montou o código final com as minhas escolhas.
+32. Contas vencidas: a IA explicou a regra (pendente com vencimento anterior à data de referência) e montou a estrutura. Eu preenchi as partes da regra (PENDENTE e o operador `<`).
+33. Recorrência mensal: a IA explicou o `calendar.monthrange`, propôs a regra do último dia do mês para meses curtos (que adotei) e escreveu a função `data_no_mes` e a estrutura de `gerar_recorrencias`. Eu preenchi a condição que evita duplicidade (`not`) e testei com os meses de janeiro a março.
+34. Fluxo de caixa e totais por categoria: a IA explicou a diferença entre data de vencimento e data de liquidação, e escreveu a estrutura das funções. Eu preenchi o sinal negativo das despesas e o tipo RECEITA, e testei no terminal.
+35. Por falta de tempo, em várias partes pedi à IA o código completo, e ela montou os arquivos finais a partir das minhas escolhas. Estou estudando cada conceito para explicá-lo.
+36. A IA escreveu os arquivos da API (schemas, rotas de transações, rotas de relatórios e `main.py`) a meu pedido e explicou o papel de cada camada. Eu criei os arquivos, executei a API, testei no Swagger (inclusive o erro 422 para valor negativo) e corrigi os problemas de colagem.
+37. A IA escreveu os testes automatizados (`conftest.py`, regras de negócio e API) e explicou o que é uma fixture e o que cada teste verifica. Eu criei os arquivos, executei o `pytest` e commitei.
+38. A IA escreveu o texto do README, e eu revisei e publiquei. Ela explicou a função do README (documentação e reprodutibilidade).
+39. A IA orientou o uso do Git (`git add` com caminhos específicos para não incluir a pasta `estudos/`, commits semânticos e push) e a geração do `requirements.txt` com `pip freeze`. Eu executei os comandos.
+40. A IA explicou a validação em duas camadas (Pydantic na API, com `gt=0`, e `ValueError` no modelo `Transacao`) e a diferença entre os códigos HTTP 400, 404 e 422, para eu conseguir explicar essas decisões.
+41. Todo o uso de IA do desafio está registrado neste arquivo e será descrito também na seção de dificuldades do relatório técnico.
