@@ -3,6 +3,7 @@
 **Candidato:** Victor Lucioli
 
 ## 1. Contextualização
+
 Este relatório descreve o FinCore, um sistema de gestão financeira desenvolvido para o Desafio DEV1 do processo seletivo 2027.1 da CODE Jr., empresa júnior da faculdade Dom Helder.
 
 Toda empresa precisa saber quanto dinheiro entra (receitas) e quanto sai (despesas), o que já foi pago, o que ainda está pendente e o que está atrasado. Sem esse controle, fica difícil tomar decisões e planejar os próximos meses.
@@ -12,6 +13,7 @@ O FinCore resolve esse problema por meio de uma API, desenvolvida em Python, que
 Sou estudante do 1º período de Ciência da Computação, e este foi o meu primeiro projeto com API e banco de dados.
 
 ## 2. Interpretação do desafio
+
 O desafio pedia um sistema de gestão financeira com quatro funcionalidades principais, usando Python, banco de dados relacional e separação em camadas. Interpretei cada uma da seguinte forma:
 
 1. **Cadastro de transações:** cada transação tem descrição, categoria, tipo (receita ou despesa), valor positivo, data de vencimento e status (pendente, liquidado ou cancelado). Toda transação nova começa como pendente, e uma transação liquidada precisa ter a data de liquidação.
@@ -22,21 +24,21 @@ O desafio pedia um sistema de gestão financeira com quatro funcionalidades prin
 
 4. **Fluxo de caixa e relatórios:** o sistema calcula o saldo realizado, o valor pendente e a projeção de um período, também separado por categoria.
 
+Como o enunciado deixou alguns pontos em aberto, adotei estas premissas:
+
 - **Conta vencida:** é a transação pendente com data de vencimento anterior à data de referência. Se nenhuma data for informada, usa-se a data de hoje.
 - **Meses curtos na recorrência:** quando o dia de vencimento não existe no mês (por exemplo, dia 31 em fevereiro), a transação é criada no último dia daquele mês.
 - **Data de vencimento e data de liquidação:** são tratadas de forma separada. O saldo realizado considera as transações liquidadas pela data de liquidação, e os valores pendentes consideram a data de vencimento.
 - **Valores em dinheiro:** são calculados com `Decimal`, e não com `float`, para evitar erros de arredondamento.
 
 ## 3. Arquitetura
+
 Organizei o sistema em partes, e cada parte tem uma função só. Assim, o código fica mais fácil de entender, de testar e de mudar. Essa forma de organizar se chama arquitetura em camadas.
 
- `app/api` e `app/schemas`: Recebe os pedidos, confere se os dados estão corretos e devolve a resposta ou a mensagem de erro. |
-
- `app/services` : Guarda as regras: pagar uma conta, descobrir as contas atrasadas, repetir contas todo mês e calcular o fluxo de caixa. |
-
- `app/repositories` e `app/database.py` : Salva e busca as informações no banco de dados. |
-
-`app/models` : Define como é uma transação e quais são os tipos e os status permitidos. |
+- **Entrada e saída (interface):** fica em `app/api` e `app/schemas`. Recebe os pedidos, confere se os dados estão corretos e devolve a resposta ou a mensagem de erro.
+- **Regras do sistema (regras de negócio):** fica em `app/services`. Guarda as regras: pagar uma conta, descobrir as contas atrasadas, repetir contas todo mês e calcular o fluxo de caixa.
+- **Guardar os dados (persistência):** fica em `app/repositories` e `app/database.py`. Salva e busca as informações no banco de dados.
+- **Modelos:** fica em `app/models`. Define como é uma transação e quais são os tipos e os status permitidos.
 
 Um pedido passa pelas partes nesta ordem: primeiro a entrada, depois as regras, e por último o banco de dados.
 
@@ -45,6 +47,7 @@ Por exemplo, para dar baixa em uma conta, a entrada recebe o pedido, as regras c
 Separar assim traz três vantagens: as regras ficam todas em um só lugar, é possível trocar o banco de dados sem mexer nas regras, e cada parte pode ser testada sozinha. Os testes ficam na pasta `tests`, e a documentação, na pasta `docs`.
 
 ## 4. Decisões técnicas
+
 Estas foram as principais escolhas do projeto e o motivo de cada uma:
 
 - **FastAPI:** é uma ferramenta para criar APIs em Python. Escolhi porque confere os dados automaticamente e gera sozinha uma página de testes (Swagger), o que ajudou a testar cada parte.
@@ -68,6 +71,7 @@ Estas foram as principais escolhas do projeto e o motivo de cada uma:
 - **Testes com banco temporário:** os testes usam um banco criado só para eles, então não mexem nos dados reais.
 
 ## 5. Dificuldades encontradas
+
 Este foi o meu primeiro projeto com API e banco de dados, e tive dificuldades em várias etapas. Abaixo estão as principais, o que fiz para resolver e o que aprendi.
 
 **1. Ferramentas iniciais.** No começo, tive dificuldade para entender e instalar o Git, o GitHub, o GitHub Desktop e o VS Code. Assisti a vários vídeos no YouTube e fui testando até conseguir. Aprendi que o Git guarda o histórico do código e que o GitHub é o lugar onde esse histórico fica salvo na internet.
@@ -85,6 +89,7 @@ Este foi o meu primeiro projeto com API e banco de dados, e tive dificuldades em
 **Uso de inteligência artificial.** Usei a IA para explicar conceitos, mostrar exemplos e tirar dúvidas. Por falta de tempo, a IA também escreveu a estrutura e parte do código de várias funções, os arquivos da API, os testes, o README e rascunhos das seções deste relatório. Eu criei os arquivos, executei, testei, corrigi os erros e conferi o resultado. Todo o uso de IA está registrado, item por item, no arquivo `docs/uso-de-ia.md`.
 
 ## 6. Melhorias futuras
+
 Com mais tempo, eu faria estas melhorias:
 
 - **Cancelar transações:** o status "cancelado" existe no sistema, mas ainda não há uma rota para cancelar uma transação, e os relatórios ignoram as canceladas. Eu criaria essa rota e definiria como ela entra nos relatórios.
@@ -101,9 +106,12 @@ Com mais tempo, eu faria estas melhorias:
 
 - **Exportar relatórios:** gerar o fluxo de caixa em CSV ou PDF.
 
-- **Tela de uso (interface gráfica):** uma página web com gráficos, para quem não quer usar
+- **Tela de uso (interface gráfica):** uma página web com gráficos, para quem não quer usar a API diretamente.
+
+- **Docker e testes automáticos no GitHub:** empacotar o sistema com Docker, para rodar igual em qualquer computador, e executar os testes automaticamente a cada envio de código (integração contínua).
 
 ## 7. Conclusão
+
 O FinCore foi concluído com as quatro funcionalidades pedidas no desafio: cadastro de transações, controle de contas a pagar e a receber, geração de transações recorrentes e fluxo de caixa por período e por categoria. O sistema foi organizado em camadas, usa `Decimal` para os valores em dinheiro, confere os dados de entrada e responde aos erros com mensagens claras. Os testes automatizados e a documentação interativa (Swagger) mostram que as regras funcionam como esperado.
 
 Como estou no primeiro período, este projeto me fez aprender na prática Python, banco de dados, criação de API, testes e Git. Aprendi que organizar o código em camadas facilita encontrar e corrigir erros, e que escrever testes dá mais segurança para mudar o código.
