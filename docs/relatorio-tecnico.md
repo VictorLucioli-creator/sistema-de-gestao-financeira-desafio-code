@@ -4,11 +4,11 @@
 
 ## 1. Contextualização
 
-Este relatório descreve o FinCore, um sistema de gestão financeira desenvolvido para o Desafio DEV1 do processo seletivo 2027.1 da CODE Jr., empresa júnior da faculdade Dom Helder.
+Este relatório descreve o sistema de gestão financeira que desenvolvi para o Desafio DEV1 do processo seletivo 2027.1 da CODE Jr., empresa júnior da faculdade Dom Helder.
 
-Toda empresa precisa saber quanto dinheiro entra (receitas) e quanto sai (despesas), o que já foi pago, o que ainda está pendente e o que está atrasado. Sem esse controle, fica difícil tomar decisões e planejar os próximos meses.
+No desafio, a FinCore é uma empresa fictícia em crescimento que controla receitas, despesas e compromissos em planilhas espalhadas. Por isso, a diretoria não tem uma visão confiável do dinheiro disponível, das contas vencidas e das contas que ainda vão vencer.
 
-O FinCore resolve esse problema por meio de uma API, desenvolvida em Python, que registra as transações financeiras, controla as contas a pagar e a receber, gera transações recorrentes todos os meses e calcula o fluxo de caixa por período e por categoria.
+Para resolver esse problema, criei o núcleo de um sistema que reúne essas informações em um só lugar. Ele é uma API em Python que registra as transações financeiras, controla as contas a pagar e a receber, gera transações recorrentes todos os meses e calcula o fluxo de caixa por período e por categoria.
 
 Sou estudante do 1º período de Ciência da Computação, e este foi o meu primeiro projeto com API e banco de dados.
 
